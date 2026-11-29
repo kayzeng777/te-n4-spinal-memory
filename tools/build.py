@@ -1065,9 +1065,9 @@ HEAD = '''<title>te online lecture</title>
   .lens{--lens:__LENS__;--feather:__FEATHER__}
   .lens{position:fixed;left:0;top:0;width:var(--lens,100px);height:var(--lens,100px);border-radius:50%;--lens-rgb:138 138 138;background:rgb(var(--lens-rgb));filter:blur(var(--feather,8px));
     mix-blend-mode:difference;pointer-events:none;z-index:100;transform:translate(-1000px,-1000px);will-change:transform;display:none}
-  @media (hover:hover) and (pointer:fine) and (min-width:761px){.lens{display:block}}
-  /* a phone never gets the lens, whatever it reports about hover: the difference blend
-     of its grey over the green-tinted photos comes out purple-magenta. */
+  @media (hover:hover) and (pointer:fine){.lens{display:block}}
+  /* The lens goes by the pointer, not the width: a narrowed desktop window keeps it,
+     a touch screen never has it (the script removes it there; see the lens switches). */
   /* ?bakedlens draws the same Gaussian into an image once instead of running
      the filter on every frame. It is cheaper -- a blend cannot be cached and
      the filter widens the patch of backdrop it has to read -- but the live
@@ -1759,7 +1759,7 @@ __LECS__
   // judged on. Both of these are full-viewport composites and they are stacked:
   // the lens blends with everything under it and moves with the pointer, and the
   // grain blends over everything including the lens. ?nolens / ?nograin / ?flat.
-  if(q.has('nolens')||q.has('flat')||q.has('plain')||(!window.__social&&(matchMedia('(max-width:760px)').matches||matchMedia('(hover:none)').matches)))lens.remove();   // phones: no lens at all
+  if(q.has('nolens')||q.has('flat')||q.has('plain')||(!window.__social&&(matchMedia('(pointer:coarse)').matches||matchMedia('(hover:none)').matches)))lens.remove();   // touch screens: no lens at all
   if(q.has('nograin')||q.has('flat')||q.has('plain')){const g=document.querySelector('.grain');if(g)g.remove();}
   // ?nogrid drops the dotted grid. On a phone it is main's own background,
   // scrolling with it (attachment:local), and may be repainted every frame
