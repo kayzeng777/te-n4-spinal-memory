@@ -1438,7 +1438,10 @@ __LECS__
       if(open!==shown){shown=open;
         const l=lecs[open];
         if(l)[l.__body,l.querySelector('.scroll')].forEach(e=>{if(e)e.scrollTop=0;});
-        if(open===-1&&info)info.scrollTop=0;
+        // the information goes back to its top whenever a lecture opens or closes;
+        // once more a frame on, for iOS, where it is still hidden here (and a
+        // flick's momentum can carry on past a single write)
+        if(info){info.scrollTop=0;requestAnimationFrame(()=>{info.scrollTop=0;});}
         if(window.__cues)window.__cues();}
       segs.forEach((g,i)=>{
       g.classList.toggle('active',i===open);
@@ -2731,6 +2734,8 @@ def view_html():
             '    bs.forEach(b=>b.setAttribute("aria-pressed",(b.dataset.view==="sched")===on));\n'
             '    const main=document.getElementById("content");\n'
             '    scrollTo(0,0);if(main)main.scrollTop=0;\n'
+            '    const info=document.querySelector(".poster .info");   // and the information, to its top\n'
+            '    if(info){info.scrollTop=0;requestAnimationFrame(()=>{info.scrollTop=0;});}\n'
             '    if(window.__cues)window.__cues();};\n'
             '  const fit=()=>{const v=document.querySelector(".view"),tg=v&&v.querySelector(".core .tg");\n'
             '    if(!tg)return;const t=tg.getBoundingClientRect(),c=tg.clientLeft;\n'
